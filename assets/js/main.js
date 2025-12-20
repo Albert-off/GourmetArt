@@ -113,8 +113,32 @@ sr.reveal(`.home__data, .home__img,
     interval: 200
 })
 
+
 /*==================== PRELOADER ====================*/
+// 1. Immediately block scrolling (can be added directly in CSS for body or via JS)
+document.body.style.overflow = 'hidden';
+
 window.addEventListener("load", () => {
+    const loader =  document.querySelector(".loader");
+
+    if (loader) {
+        // 2. Allow scrolling once everything is loaded
+        document.body.style.overflow = 'auto';
+        
+        // Start the hiding process
+        loader.classList.add("loader--hidden");
+    
+        // Listen for the end of the animation
+        loader.addEventListener("transitionend", () => {
+            // The .remove() method works more reliably than removeChild
+            loader.remove();
+        }, { once: true });
+    }
+});
+
+
+/*==================== PRELOADER ====================*/
+/*window.addEventListener("load", () => {
     const loader =  document.querySelector(".loader");
 
     loader.classList.add("loader--hidden");
@@ -122,4 +146,4 @@ window.addEventListener("load", () => {
     loader.addEventListener("transitionend", () => {
         document.body.removeChild(loader);
     });
-});
+});*/
