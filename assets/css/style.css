@@ -94,9 +94,9 @@
   box-sizing: border-box;
 }
 
-/*html{
+html{
   scroll-behavior: smooth;
-}*/
+}
 
 /*========== Variables Dark theme ==========*/
 body.dark-theme{
@@ -833,3 +833,4 @@ img{
     height: 640px;
   }
 }
+
