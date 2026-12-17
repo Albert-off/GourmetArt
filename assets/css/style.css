@@ -633,7 +633,14 @@ img{
 }
 
 /*========== FOOTER ==========*/
+/*-- added new--*/
+.footer {
+  display: flex;
+  flex-direction: column;
+}
+
 .footer__container{
+  width: 100%; /*added new*/
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   row-gap: 2rem;
 }
@@ -680,10 +687,16 @@ img{
 }
 
 .footer__copy {
+  grid-column: 1 / -1; /* на случай, если блок окажется внутри grid-контейнера */ /*added new*/
+  width: 100%; /*added new*/
+  
   text-align: center;
   font-size: var(--small-font-size);
   color: var(--text-color-light);
-  margin-top: 1.5rem; /*3.5rem*/
+  
+  /* margin-top: 1.5rem;*/ /*3.5rem*/ /*commentet new*/
+  margin-top: auto; /*added new*/
+  padding-top: 2rem; /*added new*/
 }
 
 /*========== MEDIA QUERIES ==========*/
